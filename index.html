@@ -1,10 +1,73 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Website</title>
-  </head>
-  <body>
-  </body>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ChuckUtils - Password Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .box {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🛠️ ChuckUtils</h1>
+
+    <div class="box">
+        <h2>Password Generator</h2>
+
+        <input type="text" id="password" readonly>
+
+        <br>
+
+        <button onclick="generatePassword()">
+            Generate Password
+        </button>
+    </div>
+
+    <script>
+        function generatePassword() {
+            const chars =
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+
+            let password = "";
+
+            for (let i = 0; i < 16; i++) {
+                password += chars.charAt(
+                    Math.floor(Math.random() * chars.length)
+                );
+            }
+
+            document.getElementById("password").value = password;
+        }
+    </script>
+
+</body>
 </html>
